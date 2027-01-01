@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A practical YouTube title and keyword planner for Mr Vallipu AI Videos. Compare title ideas and draft relevant metadata.">
+  <meta name="theme-color" content="#173d2b">
+  <title>YouTube SEO Planner | Mr Vallipu AI Videos</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --forest: #173d2b;
+      --leaf: #39794b;
+      --lime: #c9df9a;
+      --cream: #fbf8ed;
+      --ink: #203126;
+      --muted: #687568;
+      --line: #dce4d8;
+      --white: #fff;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    a { color: inherit; }
+    .wrap { width: min(940px, 92%); margin: 0 auto; }
+    header { background: var(--forest); color: var(--white); padding: 22px 0; }
+    header a { color: var(--lime); }
+    header p { margin: 4px 0 0; color: #e2ecdf; }
+    main { padding: 38px 0 72px; }
+    h1, h2, h3 { color: var(--forest); line-height: 1.2; }
+    h1 { margin: 0 0 12px; font-size: clamp(2rem, 5vw, 3rem); }
+    h2 { margin: 0 0 14px; font-size: 1.45rem; }
+    h3 { margin: 0; }
+    .intro { max-width: 720px; margin: 0 0 26px; color: var(--muted); }
+    .notice {
+      margin: 0 0 24px;
+      padding: 14px 16px;
+      border-left: 4px solid var(--leaf);
+      background: #edf2e5;
+      border-radius: 8px;
+    }
+    .panel, .result-card, .copy-panel {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 8px 26px rgb(23 61 43 / 5%);
+    }
+    .panel { padding: clamp(18px, 4vw, 30px); }
+    .field { margin-bottom: 20px; }
+    label { display: block; margin-bottom: 6px; font-weight: 750; color: var(--forest); }
+    .hint { margin: 4px 0 8px; color: var(--muted); font-size: .91rem; }
+    input, textarea {
+      width: 100%;
+      padding: 12px 13px;
+      border: 1px solid #aebdae;
+      border-radius: 9px;
+      color: var(--ink);
+      background: white;
+      font: inherit;
+    }
+    textarea { min-height: 118px; resize: vertical; }
+    input:focus, textarea:focus, button:focus-visible, a:focus-visible {
+      outline: 3px solid #8eae69;
+      outline-offset: 2px;
+    }
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 20px;
+      background: var(--forest);
+      color: var(--white);
+      font: inherit;
+      font-weight: 750;
+      cursor: pointer;
+    }
+    button:hover { background: var(--leaf); }
+    .results { margin-top: 32px; }
+    .results[hidden] { display: none; }
+    .result-card { margin: 14px 0; padding: 20px; }
+    .result-head { display: flex; justify-content: space-between; gap: 12px; align-items: start; }
+    .score {
+      flex: 0 0 auto;
+      padding: 5px 10px;
+      border-radius: 999px;
+      color: var(--forest);
+      background: var(--lime);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .candidate-title { margin: 13px 0; font-size: 1.18rem; overflow-wrap: anywhere; }
+    .breakdown { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 20px; }
+    .metric { font-size: .9rem; }
+    .metric-line { display: flex; justify-content: space-between; gap: 8px; }
+    .track { height: 7px; margin-top: 4px; background: #e8eee5; border-radius: 9px; overflow: hidden; }
+    .fill { height: 100%; background: var(--leaf); border-radius: inherit; }
+    .advice { margin: 14px 0 0; padding-left: 20px; color: var(--muted); }
+    .copy-panel { margin-top: 22px; padding: 20px; }
+    .copy-panel p { margin: 10px 0 14px; overflow-wrap: anywhere; }
+    .secondary { padding: 8px 13px; font-size: .9rem; }
+    .status { min-height: 1.5em; margin: 8px 0 0; color: var(--leaf); }
+    footer { padding: 18px 0; background: #102b1e; color: #e2ecdf; }
+    footer a { color: var(--lime); }
+    @media (max-width: 620px) {
+      .breakdown { grid-template-columns: 1fr; }
+      .result-head { flex-direction: column-reverse; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <strong>Mr Vallipu AI Videos</strong>
+      <p><a href="https://www.youtube.com/@MrVallipuAIVideos">Visit the YouTube channel</a></p>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1>YouTube SEO Planner</h1>
+    <p class="intro">Compare title ideas for village-life and AI-generated videos, then draft relevant metadata from what your video actually shows.</p>
+    <p class="notice"><strong>Useful, not a viral guarantee:</strong> Scores are transparent writing heuristics—not YouTube ranking factors, search-volume data, or a prediction of views. Make sure each title and description accurately represents the video.</p>
+
+    <form class="panel" id="planner">
+      <div class="field">
+        <label for="keyword">Main search phrase</label>
+        <p class="hint">Use the phrase a viewer might search for, such as “AI village life”.</p>
+        <input id="keyword" name="keyword" maxlength="100" required placeholder="e.g. AI village life">
+      </div>
+      <div class="field">
+        <label for="summary">What is actually in this video?</label>
+        <p class="hint">Describe the real scenes, story, or tutorial. This keeps suggested metadata relevant.</p>
+        <input id="summary" name="summary" maxlength="240" required placeholder="e.g. A peaceful AI-generated morning with green farms and village homes">
+      </div>
+      <div class="field">
+        <label for="titles">Title ideas to compare</label>
+        <p class="hint">Enter one title per line. Aim for clarity and a specific reason to watch. English hook examples include “peaceful”, “how-to”, or a number.</p>
+        <textarea id="titles" name="titles" maxlength="2000" required placeholder="Peaceful AI Village Life: A Morning in the Countryside&#10;AI Village Video: Green Farms and Traditional Homes&#10;Relaxing Indian Village Scenes Made with AI"></textarea>
+      </div>
+      <button type="submit">Score title ideas</button>
+    </form>
+
+    <section class="results" id="results" aria-live="polite" hidden>
+      <h2>Title comparison</h2>
+      <p class="hint">Higher scores mean a closer match to these editorial checks. Review the notes and choose the most accurate title.</p>
+      <div id="cards"></div>
+      <div class="copy-panel">
+        <h2>Metadata draft</h2>
+        <h3>Description</h3>
+        <p id="description"></p>
+        <button class="secondary" type="button" data-copy="description">Copy description</button>
+        <h3 style="margin-top:22px">Relevant tag ideas</h3>
+        <p id="tags"></p>
+        <button class="secondary" type="button" data-copy="tags">Copy tag ideas</button>
+        <p class="hint">Keep only tags that truly describe this upload. A clear, useful video and viewer response matter more than stuffing metadata with keywords.</p>
+        <p class="status" id="status" role="status"></p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">Mr Vallipu AI Videos · <a href="https://www.youtube.com/@MrVallipuAIVideos">YouTube</a></div>
+  </footer>
+
+  <script>
+    const planner = document.querySelector("#planner");
+    const results = document.querySelector("#results");
+    const cards = document.querySelector("#cards");
+    const description = document.querySelector("#description");
+    const tags = document.querySelector("#tags");
+    const status = document.querySelector("#status");
+    const hookWords = new Set([
+      "beautiful", "easy", "explained", "guide", "how", "learn", "peaceful",
+      "relaxing", "step", "tips", "tutorial", "what", "why"
+    ]);
+    const tagStopWords = new Set([
+      "about", "after", "and", "are", "for", "from", "into", "its", "made",
+      "more", "our", "the", "this", "through", "with", "your"
+    ]);
+
+    function normalize(value) {
+      return value.toLocaleLowerCase().replace(/\s+/g, " ").trim();
+    }
+
+    function words(value) {
+      return value.toLocaleLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
+    }
+
+    function scoreTitle(title, keyword) {
+      const titleWords = words(title);
+      const keywordWords = [...new Set(words(keyword))];
+      const matchedWords = keywordWords.filter((word) => titleWords.includes(word));
+      const exactMatch = keywordWords.length > 0 && titleWords.some((_, index) =>
+        keywordWords.every((word, offset) => titleWords[index + offset] === word));
+      const matchRatio = keywordWords.length ? matchedWords.length / keywordWords.length : 0;
+      const keywordScore = exactMatch ? 35 : Math.round(35 * matchRatio);
+
+      const length = [...title].length;
+      const lengthScore = length >= 45 && length <= 65 ? 20
+        : length >= 35 && length <= 75 ? 16
+        : length >= 25 && length <= 85 ? 11
+        : length >= 15 && length <= 100 ? 6
+        : 0;
+
+      const lowerTitleWords = new Set(titleWords);
+      const hasNumber = titleWords.some((word) => /^\d+$/.test(word));
+      const hasHook = [...hookWords].some((word) => lowerTitleWords.has(word));
+      const specificityScore = (hasNumber ? 10 : 0) + (hasHook ? 10 : 0);
+
+      const distinctWords = new Set(titleWords);
+      const repetitionPenalty = Math.max(0, titleWords.length - distinctWords.size) * 3;
+      const punctuationCount = (title.match(/[!?|:;]/g) || []).length;
+      const allCaps = title.length > 8 && title === title.toLocaleUpperCase();
+      const wordCountScore = titleWords.length >= 5 && titleWords.length <= 12 ? 15
+        : titleWords.length >= 3 && titleWords.length <= 15 ? 11
+        : 5;
+      const punctuationScore = Math.max(0, 10 - Math.max(0, punctuationCount - 2) * 3);
+      const scanScore = Math.max(0, Math.min(25, wordCountScore
+        + punctuationScore - repetitionPenalty - (allCaps ? 10 : 0)));
+      const score = Math.min(100, keywordScore + lengthScore + specificityScore + scanScore);
+
+      const notes = [];
+      if (!exactMatch) {
+        notes.push(matchRatio > 0
+          ? "Use the full search phrase naturally if it accurately describes the video."
+          : "Consider including the main search phrase if it fits the video.");
+      }
+      if (length < 35 || length > 75) notes.push("Try a more concise title that is easy to scan.");
+      if (!hasHook && !hasNumber) notes.push("Add a truthful detail or clear viewer benefit to make the idea more specific.");
+      if (repetitionPenalty || allCaps || punctuationCount > 2) notes.push("Reduce repetition, all-caps text, or extra punctuation.");
+      if (!notes.length) notes.push("Good balance in these checks; confirm the wording matches the video.");
+
+      return {
+        title,
+        score,
+        metrics: [
+          ["Search phrase", keywordScore, 35],
+          ["Title length", lengthScore, 20],
+          ["Specific detail", specificityScore, 20],
+          ["Scannability", scanScore, 25]
+        ],
+        notes
+      };
+    }
+
+    function addText(parent, tagName, text, className) {
+      const element = document.createElement(tagName);
+      element.textContent = text;
+      if (className) element.className = className;
+      parent.append(element);
+      return element;
+    }
+
+    function renderCard(item) {
+      const card = document.createElement("article");
+      card.className = "result-card";
+      const head = document.createElement("div");
+      head.className = "result-head";
+      addText(head, "h3", "Title idea");
+      addText(head, "span", `${item.score}/100`, "score");
+      card.append(head);
+      addText(card, "p", item.title, "candidate-title");
+
+      const breakdown = document.createElement("div");
+      breakdown.className = "breakdown";
+      for (const [label, value, max] of item.metrics) {
+        const metric = document.createElement("div");
+        metric.className = "metric";
+        const line = document.createElement("div");
+        line.className = "metric-line";
+        addText(line, "span", label);
+        addText(line, "span", `${value}/${max}`);
+        const track = document.createElement("div");
+        track.className = "track";
+        const fill = document.createElement("div");
+        fill.className = "fill";
+        fill.style.width = `${Math.round(value / max * 100)}%`;
+        track.append(fill);
+        metric.append(line, track);
+        breakdown.append(metric);
+      }
+      card.append(breakdown);
+
+      const advice = document.createElement("ul");
+      advice.className = "advice";
+      for (const note of item.notes) addText(advice, "li", note);
+      card.append(advice);
+      return card;
+    }
+
+    planner.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const keyword = planner.elements.keyword.value.trim();
+      const summary = planner.elements.summary.value.trim();
+      const candidates = [...new Set(planner.elements.titles.value
+        .split(/\r?\n/)
+        .map((title) => title.trim())
+        .filter(Boolean))];
+
+      if (!keyword || !summary || candidates.length === 0) return;
+
+      const ranked = candidates
+        .map((title) => scoreTitle(title, keyword))
+        .sort((a, b) => b.score - a.score || a.title.localeCompare(b.title));
+      cards.replaceChildren(...ranked.map(renderCard));
+
+      description.textContent = `${summary}. Explore ${keyword} through original AI-assisted village-life scenes from Mr Vallipu AI Videos. Subscribe for more creative countryside stories.`;
+      const relatedWords = words(summary).filter((word) => word.length > 2 || word === "ai")
+        .filter((word) => !tagStopWords.has(word));
+      const tagIdeas = [...new Set([keyword, ...words(keyword), ...relatedWords])].slice(0, 12);
+      tags.textContent = tagIdeas.join(", ");
+      results.hidden = false;
+      status.textContent = "";
+    });
+
+    document.querySelectorAll("[data-copy]").forEach((button) => {
+      button.addEventListener("click", async () => {
+        const source = document.getElementById(button.dataset.copy);
+        try {
+          await navigator.clipboard.writeText(source.textContent);
+          status.textContent = "Copied to clipboard.";
+        } catch {
+          status.textContent = "Clipboard access failed. Select and copy the text manually.";
+        }
+      });
+    });
+  </script>
+</body>
+</html>
